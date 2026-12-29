@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rings of different sizes</title>
+<meta name="description" content="The same argument with every picture on one page. The places where people find themselves form a spiral.">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf8;--ink:#262624;--soft:#6b6a66;--line:#b9b7b1;--rule:#e3e1db;--acc:#b34420;--btn:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1e1c;--ink:#ecebe6;--soft:#a5a39c;--line:#6f6d67;--rule:#3a3936;--acc:#f0997b;--btn:#2b2a27}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}h1,h2,h3{line-height:1.25;font-weight:600}h1{font-size:30px;margin:0 0 8px}h2{font-size:22px;margin:40px 0 10px}h3{font-size:18px;margin:28px 0 8px}
+a{color:var(--acc)}.back{font:15px/1.5 system-ui,sans-serif;margin:0 0 24px}.lead{color:var(--soft);margin:0 0 20px}
+figure{margin:0}.draw{max-width:460px;margin:24px auto}.draw svg{display:block;width:100%;height:auto}
+.panel{font:15px/1.5 system-ui,sans-serif;padding:8px 0}.msg{min-height:46px;margin:0 0 12px;text-align:center;color:var(--soft)}.row{display:flex;gap:8px;flex-wrap:wrap}
+button,select{flex:1 1 150px;min-height:44px;font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:0 14px;width:100%}button{cursor:pointer;width:auto}button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;min-height:40px;accent-color:#D85A30}label{display:block;color:var(--soft)}.ends{display:flex;justify-content:space-between}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.ts{font-size:12px}.th{font-size:14px;font-weight:600}svg text.ts{fill:var(--soft)}
+.c-gray>circle,circle.c-gray{fill:#efefef;stroke:#5e5e5e}.c-coral>circle,circle.c-coral{fill:#faece7;stroke:#993c1d}.c-teal>circle,circle.c-teal{fill:#e1f5ee;stroke:#0f6e56}.c-gray>text{fill:#444}.c-coral>text{fill:#712b13}
+@media(prefers-color-scheme:dark){.c-gray>circle,circle.c-gray{fill:#444;stroke:#b3b3b3}.c-coral>circle,circle.c-coral{fill:#712b13;stroke:#f0997b}.c-teal>circle,circle.c-teal{fill:#085041;stroke:#5dcaa5}.c-gray>text{fill:#d1d1d1}.c-coral>text{fill:#f5c4b3}}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{padding:14px 0;border-top:1px solid var(--rule)}ul.list li:last-child{border-bottom:1px solid var(--rule)}ul.list span{display:block;color:var(--soft);font-size:16px}
+article img{display:block;max-width:100%;height:auto;margin:20px auto 8px;background:#fff;border-radius:6px}article table{border-collapse:collapse;width:100%;font-size:15.5px;margin:18px 0}article th,article td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}sup{font-size:.72em;line-height:0}article th{border-bottom:2px solid var(--line)}
+.scroll{overflow-x:auto}.cap{color:var(--soft);font-size:15.5px;margin:0 0 22px}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="../index.html">Cantor on one circle</a></p>
+<h1>Rings of different sizes</h1>
+<p class="lead">The same argument with every picture on one page. The places where people find themselves form a spiral.</p>
+<div class="draw">
+<svg id="s" viewBox="0 0 380 380" role="img" aria-labelledby="t1"><title id="t1">Rings of different sizes and the spiral</title></svg>
+<div class="panel"><p id="m" class="msg" aria-live="polite"></p>
+<div class="row"><button id="a">First person</button><button id="n">New pictures</button></div></div>
+<script>
+(()=>{const V=document.getElementById('s'),N='http://www.w3.org/2000/svg',$=i=>document.getElementById(i),K=8,D=18,C='#D85A30',G='#1D9E75';let F,c=0;
+const deal=()=>{F=Array.from({length:K},()=>Array.from({length:K},()=>Math.random()<.5?1:0))};
+function el(t,a){const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);V.appendChild(e)}
+const xy=(r,k)=>{const a=(k/K*360-90)*Math.PI/180;return[190+r*Math.cos(a),190+r*Math.sin(a)]};
+function draw(){while(V.children.length>1)V.lastChild.remove();
+for(let n=1;n<=K;n++)el('circle',{cx:190,cy:190,r:n*D,fill:'none',stroke:n===c?C:'var(--line)','stroke-width':n===c?1.5:0.5});
+if(c){let d='';for(let i=0;i<=120;i++){const t=c*i/120,p=xy(D*t,t);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}el('path',{d,fill:'none',stroke:C,'stroke-width':2})}
+for(let n=1;n<=K;n++)for(let k=1;k<=K;k++){const p=xy(n*D,k),own=n===k&&n<=c;el('circle',{cx:p[0],cy:p[1],r:F[n-1][k-1]?6:3,fill:own?C:'#9a9a9a'})}
+for(let k=1;k<=K;k++){const p=xy(170,k);el('circle',{cx:p[0],cy:p[1],r:k<=c?(F[k-1][k-1]?5:10):2,fill:k<=c?G:'var(--soft)'})}
+const s=b=>b?'large':'small';
+$('m').textContent=c===0?'Eight people around the circle, and one ring for each.':c<K?'On their own ring, this person is '+s(F[c-1][c-1])+'. In the new picture they are '+s(1-F[c-1][c-1])+'.':'The green picture on the outside matches none of the eight rings.';
+$('a').textContent=c===0?'First person':c<K?'Next person':'Start again'}
+$('a').addEventListener('click',()=>{c=c===K?0:c+1;draw()});$('n').addEventListener('click',()=>{deal();c=0;draw()});deal();draw()})();
+</script>
+</div>
+</main>
+</body>
+</html>

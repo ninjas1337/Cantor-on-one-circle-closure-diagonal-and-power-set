@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Understanding Cantor’s diagonal</title>
+<meta name="description" content="The diagonal argument explained step by step">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf8;--ink:#262624;--soft:#6b6a66;--line:#b9b7b1;--rule:#e3e1db;--acc:#b34420;--btn:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1e1c;--ink:#ecebe6;--soft:#a5a39c;--line:#6f6d67;--rule:#3a3936;--acc:#f0997b;--btn:#2b2a27}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}h1,h2,h3{line-height:1.25;font-weight:600}h1{font-size:30px;margin:0 0 8px}h2{font-size:22px;margin:40px 0 10px}h3{font-size:18px;margin:28px 0 8px}
+a{color:var(--acc)}.back{font:15px/1.5 system-ui,sans-serif;margin:0 0 24px}.lead{color:var(--soft);margin:0 0 20px}
+figure{margin:0}.draw{max-width:460px;margin:24px auto}.draw svg{display:block;width:100%;height:auto}
+.panel{font:15px/1.5 system-ui,sans-serif;padding:8px 0}.msg{min-height:46px;margin:0 0 12px;text-align:center;color:var(--soft)}.row{display:flex;gap:8px;flex-wrap:wrap}
+button,select{flex:1 1 150px;min-height:44px;font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:0 14px;width:100%}button{cursor:pointer;width:auto}button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;min-height:40px;accent-color:#D85A30}label{display:block;color:var(--soft)}.ends{display:flex;justify-content:space-between}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.ts{font-size:12px}.th{font-size:14px;font-weight:600}svg text.ts{fill:var(--soft)}
+.c-gray>circle,circle.c-gray{fill:#efefef;stroke:#5e5e5e}.c-coral>circle,circle.c-coral{fill:#faece7;stroke:#993c1d}.c-teal>circle,circle.c-teal{fill:#e1f5ee;stroke:#0f6e56}.c-gray>text{fill:#444}.c-coral>text{fill:#712b13}
+@media(prefers-color-scheme:dark){.c-gray>circle,circle.c-gray{fill:#444;stroke:#b3b3b3}.c-coral>circle,circle.c-coral{fill:#712b13;stroke:#f0997b}.c-teal>circle,circle.c-teal{fill:#085041;stroke:#5dcaa5}.c-gray>text{fill:#d1d1d1}.c-coral>text{fill:#f5c4b3}}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{padding:14px 0;border-top:1px solid var(--rule)}ul.list li:last-child{border-bottom:1px solid var(--rule)}ul.list span{display:block;color:var(--soft);font-size:16px}
+article img{display:block;max-width:100%;height:auto;margin:20px auto 8px;background:#fff;border-radius:6px}article table{border-collapse:collapse;width:100%;font-size:15.5px;margin:18px 0}article th,article td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}sup{font-size:.72em;line-height:0}article th{border-bottom:2px solid var(--line)}
+.scroll{overflow-x:auto}.cap{color:var(--soft);font-size:15.5px;margin:0 0 22px}
+@media print{:root{--bg:#fff;--ink:#111;--soft:#444;--line:#999;--rule:#ccc;--acc:#8a3316}body{font-size:11.5pt;line-height:1.5}main{max-width:none;padding:0}.back{display:none}h2,h3{break-after:avoid}img{break-after:avoid;max-height:135mm;width:auto}tr,table{break-inside:avoid}a{text-decoration:none}}
+@page{size:A4;margin:22mm 20mm}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="../index.html">Cantor on one circle</a></p>
+<article>
+<h1 id="understanding-cantors-diagonal">Understanding Cantor’s diagonal</h1>
+<p>Sanjin Redzic · 29 December 2026</p>
+<p>The diagonal is a recipe. Hand it any list of numbers, and it builds a number that is not on that list. Because it works on every list, no list can be complete.</p>
+<h2 id="think-of-it-as-a-game">Think of it as a game</h2>
+<p>You claim to have a list of every number between 0 and 1. You show me the list. I have to name a number you missed.</p>
+<p>I don’t need to be clever, and I don’t need to search. I build my number one digit at a time, and I use each digit to rule out one line of your list:</p>
+<ul>
+<li>My 1st digit is different from the 1st digit of your 1st number.</li>
+<li>My 2nd digit is different from the 2nd digit of your 2nd number.</li>
+<li>My 3rd digit is different from the 3rd digit of your 3rd number.</li>
+<li>And so on, forever.</li>
+</ul>
+<h2 id="do-one-by-hand">Do one by hand</h2>
+<p>My rule: if the digit I look at is 4, I write 5. Otherwise I write 4.</p>
+<p>Every number between 0 and 1 can be written as a decimal that never ends. One half is 0.5, which is the same as 0.50000… with zeros forever. “Digit 1” means the first digit after the decimal point, “digit 2” the second, and so on.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Your number</th>
+<th>Written as a decimal</th>
+<th>Digit I look at</th>
+<th>I write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1/2</td>
+<td>0.<strong>5</strong>0000…</td>
+<td>Digit 1, which is 5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1/3</td>
+<td>0.3<strong>3</strong>333…</td>
+<td>Digit 2, which is 3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2<sup>1/2</sup> − 1</td>
+<td>0.41<strong>4</strong>21…</td>
+<td>Digit 3, which is 4</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>π − 3</td>
+<td>0.141<strong>5</strong>9…</td>
+<td>Digit 4, which is 5</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>e − 2</td>
+<td>0.7182<strong>8</strong>…</td>
+<td>Digit 5, which is 8</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>My number starts 0.44544. The bold digits run down the diagonal, which is where the name comes from.</p>
+<p>Could my number be on line 3? No, because the 3rd digit is different. Could it be on line 5,000,000? No, because digit number 5,000,000 is different. Whichever line you point to, I can tell you exactly where we differ.</p>
+<h2 id="why-the-diagonal">Why the diagonal</h2>
+<p>I need one digit for each line, and never the same digit twice. The diagonal is the simplest way to arrange that: line n gets digit n.</p>
+<p>If I used digit 1 for every line, it would have to differ from all your first digits at once. With ten or more lines, that can be impossible. The diagonal gives each line its own digit, so the choices never collide.</p>
+<p>In your ring picture, the spiral does the same job. It crosses each ring once, at a new place each time.</p>
+<h2 id="then-ill-just-add-your-number-to-my-list">“Then I’ll just add your number to my list”</h2>
+<p>You can. Now you have a new list, and I run the same recipe on it. Out comes another missing number.</p>
+<p>I haven’t found one hole that you can patch. I have a machine that finds a hole in whatever you show me.</p>
+<h2 id="the-trap-lots-in-between">The trap: lots in between</h2>
+<p>It is tempting to say that there are more irrational numbers because infinitely many of them lie between 1 and 2. That can’t be the reason, because the same is true of the fractions.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Fractions (rationals)</th>
+<th>Irrationals</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Infinitely many between 1 and 2?</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>More between any two of them?</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Can all of them be put on one list?</td>
+<td><strong>Yes</strong></td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Only the last line separates them. The fractions between 0 and 1 can be listed by the size of the bottom number: 1/2, 1/3, 2/3, 1/4, 3/4, 1/5, 2/5, and so on. Every fraction turns up sooner or later.</p>
+<p>So size is not about how tightly the numbers are packed. It is about whether a list can catch them all.</p>
+<p>The irrationals are not more numerous than the real numbers either, since they are part of them. The two sets are the same size. The irrationals outnumber the <em>fractions</em>.</p>
+<h2 id="why-doesnt-the-diagonal-break-the-list-of-fractions">Why doesn’t the diagonal break the list of fractions?</h2>
+<p>Run the recipe on the complete list of fractions. You still get a number that is not on the list. But every fraction <em>is</em> on the list, so your new number cannot be a fraction. It must be irrational.</p>
+<p>Nothing is broken. The recipe always gives a number that is missing from the list. The question is what kind of number it is:</p>
+<ul>
+<li><strong>A list of all fractions:</strong> the new number is not a fraction, so the list of fractions was complete after all.</li>
+<li><strong>A list claimed to hold all real numbers:</strong> the new number is a real number, so the list was not complete.</li>
+</ul>
+<p>This is the step most people miss. The diagonal defeats a list only when the new object is the kind of thing the list promised to contain.</p>
+<h2 id="the-same-idea-one-level-up">The same idea, one level up</h2>
+<p>A colouring of a circle paints every point black or white. Suppose each point of the circle is given a colouring of its own. Build a new one like this: at each point, look at the colouring that belongs to that point, see what colour it has right there, and paint the opposite.</p>
+<p>The new colouring differs from every point’s colouring, at that very point. So the points cannot cover all the colourings. There are more colourings of the circle than points on it.</p>
+<p>There is no list this time, because the points cannot be listed. The recipe is still the same: give each item its own place, and differ there.</p>
+<h2 id="check-yourself">Check yourself</h2>
+<p>Try these before you read the answers.</p>
+<ol type="1">
+<li>Your list is all 0s on every line. What number does the recipe give with the 4 and 5 rule?</li>
+<li>I say my number is on your list, at line 12. How do you prove me wrong with one digit?</li>
+<li>Why doesn’t the diagonal prove that the whole numbers 1, 2, 3, … can’t be listed?</li>
+<li>Finish this sentence: “The irrationals are a bigger infinity than the fractions because …”</li>
+</ol>
+<h3 id="answers">Answers</h3>
+<ol type="1">
+<li>0.4444…, which is 4/9. It is not on the list, since every line says 0.</li>
+<li>Look at digit 12. It was chosen to be different from digit 12 on line 12.</li>
+<li>The recipe gives an endless string of digits. A whole number has only finitely many digits, so the result is not a whole number, and nothing is missing from the list.</li>
+<li>“… the fractions can all be put on one list, and the irrationals can’t.” If they could, you could merge the two lists by taking turns and get a list of all real numbers, which the diagonal rules out.</li>
+</ol>
+<p>If you can explain answer 3 to someone else, you understand the diagonal.</p>
+<h2 id="a-small-detail">A small detail</h2>
+<p>I use 4 and 5 because some numbers can be written in two ways, such as 0.5000… and 0.4999…. Two different strings of digits could then be the same number. A number made only of 4s and 5s has just one way of being written, so the problem never comes up.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Cantor, G. (1891). Über eine elementare Frage der Mannigfaltigkeitslehre. <em>Jahresbericht der Deutschen Mathematiker-Vereinigung</em> 1, 75–78. <a href="https://math.stonybrook.edu/~tony/archive/336f06/cantor/cantor.html">English translation</a> by A. Phillips. Cantor used two symbols, m and w, where this page uses digits.</li>
+<li>The ring picture is Figure 5 in <a href="../paper/cantor-on-one-circle.html">Cantor on one circle</a>.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

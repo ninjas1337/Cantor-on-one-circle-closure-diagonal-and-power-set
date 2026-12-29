@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rows bent into rings</title>
+<meta name="description" content="Cantor’s table and the rings are the same thing. Pick the circles one by one, then straighten the rings.">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf8;--ink:#262624;--soft:#6b6a66;--line:#b9b7b1;--rule:#e3e1db;--acc:#b34420;--btn:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1e1c;--ink:#ecebe6;--soft:#a5a39c;--line:#6f6d67;--rule:#3a3936;--acc:#f0997b;--btn:#2b2a27}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}h1,h2,h3{line-height:1.25;font-weight:600}h1{font-size:30px;margin:0 0 8px}h2{font-size:22px;margin:40px 0 10px}h3{font-size:18px;margin:28px 0 8px}
+a{color:var(--acc)}.back{font:15px/1.5 system-ui,sans-serif;margin:0 0 24px}.lead{color:var(--soft);margin:0 0 20px}
+figure{margin:0}.draw{max-width:460px;margin:24px auto}.draw svg{display:block;width:100%;height:auto}
+.panel{font:15px/1.5 system-ui,sans-serif;padding:8px 0}.msg{min-height:46px;margin:0 0 12px;text-align:center;color:var(--soft)}.row{display:flex;gap:8px;flex-wrap:wrap}
+button,select{flex:1 1 150px;min-height:44px;font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:0 14px;width:100%}button{cursor:pointer;width:auto}button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;min-height:40px;accent-color:#D85A30}label{display:block;color:var(--soft)}.ends{display:flex;justify-content:space-between}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.ts{font-size:12px}.th{font-size:14px;font-weight:600}svg text.ts{fill:var(--soft)}
+.c-gray>circle,circle.c-gray{fill:#efefef;stroke:#5e5e5e}.c-coral>circle,circle.c-coral{fill:#faece7;stroke:#993c1d}.c-teal>circle,circle.c-teal{fill:#e1f5ee;stroke:#0f6e56}.c-gray>text{fill:#444}.c-coral>text{fill:#712b13}
+@media(prefers-color-scheme:dark){.c-gray>circle,circle.c-gray{fill:#444;stroke:#b3b3b3}.c-coral>circle,circle.c-coral{fill:#712b13;stroke:#f0997b}.c-teal>circle,circle.c-teal{fill:#085041;stroke:#5dcaa5}.c-gray>text{fill:#d1d1d1}.c-coral>text{fill:#f5c4b3}}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{padding:14px 0;border-top:1px solid var(--rule)}ul.list li:last-child{border-bottom:1px solid var(--rule)}ul.list span{display:block;color:var(--soft);font-size:16px}
+article img{display:block;max-width:100%;height:auto;margin:20px auto 8px;background:#fff;border-radius:6px}article table{border-collapse:collapse;width:100%;font-size:15.5px;margin:18px 0}article th,article td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}sup{font-size:.72em;line-height:0}article th{border-bottom:2px solid var(--line)}
+.scroll{overflow-x:auto}.cap{color:var(--soft);font-size:15.5px;margin:0 0 22px}
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="../index.html">Cantor on one circle</a></p>
+<h1>Rows bent into rings</h1>
+<p class="lead">Cantor’s table and the rings are the same thing. Pick the circles one by one, then straighten the rings.</p>
+<div class="draw">
+<svg id="s" viewBox="0 0 380 436" role="img" aria-labelledby="t1"><title id="t1">Cantor's proof with circle sizes</title></svg>
+<div class="panel"><p id="m" class="msg" aria-live="polite">Six rows, one on each ring, counted from the centre.</p>
+<div class="row"><button id="nx">Pick next circle</button><button id="bd">Straighten the rings</button></div></div>
+<script>
+(()=>{const S=["001011","110100","010101","100110","011011","101001"],V=document.getElementById('s'),N='http://www.w3.org/2000/svg',G=i=>document.getElementById(i);
+function mk(t,a){const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);V.appendChild(e);return e}
+const rd=b=>b==='1'?10:5,op=b=>b==='1'?'0':'1',nm=b=>b==='1'?'large':'small';let m=1,c=0,bent=true;
+function P(n,k){const a=(k*60-90)*Math.PI/180,gx=22+k*52,gy=45+(n-1)*54;return[gx*(1-m)+(190+27*n*Math.cos(a))*m,gy*(1-m)+(180+27*n*Math.sin(a))*m]}
+const gl=[],nd=[],nr=[];for(let n=1;n<=6;n++)gl.push(mk('path',{fill:'none',stroke:'var(--line)','stroke-width':0.5}));
+const sp=mk('path',{fill:'none',stroke:'#D85A30','stroke-width':2});
+for(let n=1;n<=6;n++)for(let k=1;k<=6;k++)nd.push({n,k,e:mk('circle',{r:rd(S[n-1][k-1]),'stroke-width':1})});
+const lb=mk('text',{x:190,y:384,class:'ts','text-anchor':'middle'});lb.textContent='New row';
+for(let k=1;k<=6;k++)nr.push(mk('circle',{cx:22+k*52,cy:410,r:2}));
+function path(fn,a,b){let d='';for(let i=0;i<=90;i++){const p=fn(a+(b-a)*i/90);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d}
+function draw(){gl.forEach((g,i)=>g.setAttribute('d',path(k=>P(i+1,k),0,6)));sp.setAttribute('d',path(t=>P(t,t),0.6,6));
+nd.forEach(o=>{const p=P(o.n,o.k);o.e.setAttribute('cx',p[0]);o.e.setAttribute('cy',p[1]);o.e.setAttribute('class',o.n===o.k&&o.n<=c?'c-coral':'c-gray')});
+nr.forEach((e,i)=>{const on=i<c;e.setAttribute('r',on?rd(op(S[i][i])):2);e.setAttribute('class',on?'c-teal':'c-gray')})}
+G('nx').addEventListener('click',()=>{c=c===6?0:c+1;const b=c?S[c-1][c-1]:'';
+G('m').textContent=c===0?'Six rows, one on each ring, counted from the centre.':c===6?'Row 6 has a '+nm(b)+' circle at place 6, so the new row gets a '+nm(op(b))+' one. It now differs from all six rows.':'Row '+c+' has a '+nm(b)+' circle at place '+c+', so the new row gets a '+nm(op(b))+' one.';
+G('nx').textContent=c===6?'Start again':'Pick next circle';draw()});
+G('bd').addEventListener('click',()=>{bent=!bent;G('bd').textContent=bent?'Straighten the rings':'Bend into rings';const to=bent?1:0,fr=m;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){m=to;draw();return}const t0=performance.now();(function go(t){const u=Math.min(1,Math.max(0,(t-t0)/900));if((bent?1:0)!==to)return;m=fr+(to-fr)*u*u*(3-2*u);draw();if(u<1)requestAnimationFrame(go)})(t0)});draw()})();
+</script>
+</div>
+</main>
+</body>
+</html>
