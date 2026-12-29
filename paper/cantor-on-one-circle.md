@@ -263,15 +263,15 @@ Three limits apply. A finite figure only illustrates the proof, since six places
 
 ## Test
 
-Figures 9 and 10 show two different lists of eight rows, one as a table and one as rings. In Figure 10, ring 1 is the innermost and the numbers around the edge give the place. Each figure has a candidate for the new row underneath, with exactly one circle of the wrong size.
+Figures 9 and 10 show two different lists of eight rows, one as a table and one as rings. In Figure 10, ring 1 is the innermost, the blue numbers give the ring, and the numbers around the edge give the place. Each figure has a candidate for the new row underneath, with exactly one circle of the wrong size.
 
 ![Eight straight rows of small and large circles with a candidate row](../figures/fig-09-test-table.png)
 
 Figure 9. Table. Row 1 is at the top.
 
-![Eight rings of small and large circles with a candidate row](../figures/fig-10-test-rings.png)
+![Eight numbered rings of small and large circles with a candidate row](../figures/fig-10-test-rings.png)
 
-Figure 10. Rings. Row 1 is the innermost ring.
+Figure 10. Rings. Row 1 is the innermost ring, and the blue numbers are the row numbers.
 
 Answer these questions separately for each figure, from the picture alone:
 
