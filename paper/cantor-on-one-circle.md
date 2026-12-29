@@ -71,7 +71,7 @@ The size of a ring says nothing about cardinality. A small ring and a large ring
 
 ## Rings of equal size: the torus
 
-The choice disappears if all rings have the same size. Stand them up around the circle, each at its own person. Together they form a torus, and no size starts over anywhere.
+The choice disappears if all rings have the same size. Stand them up around the circle, each at its own person. Together they form a torus, and no size starts over anywhere. The ring of person θ, with its dots, is their picture: the function F(θ, ·).
 
 The places where people find themselves now form the closed helix θ = φ. It goes once around each way and meets every ring exactly once. Only the positions have changed, so the proof is the same.
 
@@ -81,7 +81,7 @@ Figure 4. The dark line is the ring of one person, and orange marks where people
 
 **Why the pictures cannot all fit.** Read the values along the helix and give every person the opposite one. The result is a picture on a ring. If it stood on the torus, it would stand at some person X. Where the helix crosses that ring, its value would have to be the opposite of itself. So no ring on the torus carries this picture.
 
-Adding it does not help. Every place is taken, and if the pictures are handed out again to make room, the helix gives another missing picture. One missing picture is enough for the proof, but the torus misses far more. With the cardinalities defined below, it holds at most 𝔠 of the 2^𝔠 pictures.
+Adding it does not help. Every place is taken, and if the pictures are handed out again to make room, the helix gives another missing picture. One missing picture is enough for the proof, but the torus misses far more. With the cardinalities defined below, it holds at most **c** of the 2<sup>**c**</sup> pictures. This comes from the cardinalities, not from the shape: no collection of **c** pictures contains them all.
 
 This argument does not need the helix to close. The open spiral does the same work. Closing matters for continuity, as the section on what a circle adds explains.
 
@@ -112,21 +112,21 @@ Adding the new row to the list does not help. The longer list is again a list, a
 
 Bending changes positions and leaves every size as it was, so the proof is the same for the table and for the rings.
 
-**Exact radii.** To fit infinitely many rings in a unit disc, give ring n the radius r = 1 − 2⁻ⁿ and place k the angle θ = 2π(1 − 2⁻ᵏ). The picked circles then satisfy r = θ/2π, which is an Archimedean spiral. The rings crowd towards the edge, so the drawn circles must shrink too. A circle of radius a·2^(−(n+k)) works, with one small constant a for each of the two sizes. Size is then read relative to position.
+**Exact radii.** To fit infinitely many rings in a unit disc, give ring n the radius r = 1 − 2⁻ⁿ and place k the angle θ = 2π(1 − 2⁻ᵏ). The picked circles then satisfy r = θ/2π, which is an Archimedean spiral. The rings crowd towards the edge, so the drawn circles must shrink too. A circle of radius a·2<sup>−(n+k)</sup> works, with one small constant a for each of the two sizes. Size is then read relative to position.
 
 ## One circle, three cardinalities
 
-Write ℵ₀ for the cardinality of an infinite list and 𝔠 = 2^ℵ₀ for the cardinality of the continuum.
+Write ℵ₀ for the cardinality of an infinite list and **c** = 2<sup>ℵ₀</sup> for the cardinality of the continuum.
 
 | On the same circle | Cardinality |
 | --- | --- |
 | Rational points: angle 2πq with q rational | ℵ₀ |
-| All points | 𝔠 |
-| All pictures: every way to give each point 0 or 1 | 2^𝔠 |
+| All points | **c** |
+| All pictures: every way to give each point 0 or 1 | 2<sup>**c**</sup> |
 
 A larger infinity does not need more points. It can live in the functions on the points that are already there. The circle has more pictures than points.
 
-The first two look alike when drawn, because the rational points leave no visible gap. Length tells them apart: the rational points have total length 0, and the circle has length 2π. The rule works one way only. Every set that can be listed has length 0, but the Cantor set also has length 0 and cannot be listed [12].
+The first two look alike when drawn, because the rational points leave no visible gap. Length tells them apart: the rational points have total length 0, and the circle has length 2π. Length here means Lebesgue measure. The rule works one way only. Every set that can be listed has length 0, but the Cantor set also has length 0 and cannot be listed [12].
 
 ![Four circles: rational points as dots, short arcs covering them, the full circle, and one colouring of the circle](../figures/fig-06-three-cardinalities.png)
 
@@ -164,7 +164,7 @@ Figure 7. The first 400 points for a rational and an irrational step. The radius
 
 **Proof.** The radii tend to 1, so every limit point lies on the circle. For α = p/q the angles repeat with period q and take q different values. For irrational α no angle repeats. Divide the circle into m equal arcs. Among any m + 1 steps, two land in the same arc, so some number of steps turns by less than 1/m of a turn, but not by 0. Repeating that turn passes within 1/m of a turn of every point, from any starting step. ∎
 
-In the irrational case the ℵ₀ points have a limit set of cardinality 𝔠, yet the sequence never touches the circle. The helix is caught by the limit, not by the larger cardinality. A sequence can just as well be caught by a single point.
+In the irrational case the ℵ₀ points have a limit set of cardinality **c**, yet the sequence never touches the circle. The helix is caught by the limit, not by the larger cardinality. A sequence can just as well be caught by a single point.
 
 **On the space of pictures.** Give K the topology of pointwise convergence. Two pictures are then near when they agree at finitely many chosen points.
 
@@ -172,7 +172,7 @@ In the irrational case the ℵ₀ points have a limit set of cardinality 𝔠, y
 
 **Proof.** There are only countably many finite sets of rational endpoints. Take any picture f and any finite set of points. Put a rational arc around each chosen point where f is 1, short enough to miss the other chosen points. This picture in A agrees with f at all of them. ∎
 
-Here closure goes from ℵ₀ to 2^𝔠, the same set the power set gives. The routes are different. Closure uses nearness, and the power set uses none. No sequence shows the jump either: a sequence has at most one limit, and A has only 𝔠 sequences, so their limits number at most 𝔠.
+Here closure goes from ℵ₀ to 2<sup>**c**</sup>, the same set the power set gives. The routes are different. Closure uses nearness, and the power set uses none. Sequences are not enough to show the jump. The points of A form only **c** different sequences. Each sequence has at most one limit, since two different pictures differ at some point. So all their limits together number at most **c**. The closure must therefore be read from nearness at finitely many points, not from limits of sequences.
 
 ## Keeping the operations apart
 
@@ -190,11 +190,11 @@ The second line shows that diagonalisation is not a limit process. The all-1 pic
 
 Bending a row into a ring can be done by the complex exponential. Write a position in the table as t = u + iv, where u is the place and v is the row. Fix a step angle δ > 0 and define:
 
-**Γ(t) = (e^(iδt), t), where e^(iδt) = e^(−δv) · e^(iδu)**
+**Γ(t) = (e<sup>iδt</sup>, t), where e<sup>iδt</sup> = e<sup>−δv</sup> · e<sup>iδu</sup>**
 
-- Row v lies on a circle of radius e^(−δv), so circles of different sizes appear by themselves.
+- Row v lies on a circle of radius e<sup>−δv</sup>, so circles of different sizes appear by themselves.
 - The second coordinate keeps the turns apart, so Γ is injective. Different whole-number positions stay at least 1 apart in ℂ², so nothing is crowded there as it is in the disc.
-- The diagonal is the straight line t = (1 + i)s. In the first coordinate it is the logarithmic spiral r = e^(−θ), with θ = δs.
+- The diagonal is the straight line t = (1 + i)s. In the first coordinate it is the logarithmic spiral r = e<sup>−θ</sup>, with θ = δs.
 
 ![Straight rows with a diagonal line, the same rows as rings with a logarithmic spiral, and three rows as helices around an axis](../figures/fig-08-complex-helix.png)
 
@@ -210,18 +210,18 @@ Bending cannot raise the cardinality. Whatever escapes from the rings also escap
 
 **Proof.** A layout moves position (x, y) to a new point and leaves the value F(x, y) as it was. The rows are therefore the same functions of y as before, and so are the functions they miss. ∎
 
-**Proposition 6.** A table with rows and places both indexed by a set X can be laid out in the plane exactly when |X| ≤ 𝔠.
+**Proposition 6.** A table with rows and places both indexed by a set X can be laid out in the plane exactly when |X| ≤ **c**.
 
-**Proof.** If |X| ≤ 𝔠, choose an injective map a from X to (0, 1]. Put position (x, y) at radius a(x) and angle 2πa(y). The diagonal then lies on the spiral r = θ/2π. Conversely, a layout sends the places of any one row to different points, and the plane has only 𝔠 points. ∎
+**Proof.** If |X| ≤ **c**, choose an injective map a from X to (0, 1]. Put position (x, y) at radius a(x) and angle 2πa(y). The diagonal then lies on the spiral r = θ/2π. Conversely, a layout sends the places of any one row to different points, and the plane has only **c** points. ∎
 
 The same limit holds in every ℝⁿ and ℂⁿ, so a helix reaches no further than a flat spiral. The cardinality grows only when whole functions become the new objects:
 
-| Step | Cardinality | Larger than 𝔠? |
+| Step | Cardinality | Larger than **c**? |
 | --- | --- | --- |
-| Real numbers to complex numbers | 𝔠 | No |
-| Plane to ℝⁿ or ℂⁿ, helix included | 𝔠 | No |
-| All 0/1 functions on a continuum of places | 2^𝔠 | Yes |
-| One free phase on each of 𝔠 rings (a product of circles) | 2^𝔠 | Yes |
+| Real numbers to complex numbers | **c** | No |
+| Plane to ℝⁿ or ℂⁿ, helix included | **c** | No |
+| All 0/1 functions on a continuum of places | 2<sup>**c**</sup> | Yes |
+| One free phase on each of **c** rings (a product of circles) | 2<sup>**c**</sup> | Yes |
 | Taking all 0/1 functions n times, starting from ℕ | ℶₙ | Yes, from n = 2 |
 
 Each step works equally well for straight rows.
@@ -234,9 +234,9 @@ Turning the circle by an angle α that is not a multiple of 2π is continuous an
 
 **Proposition 7.** Let X be a topological space and let F: X × X → S¹ be continuous. Then some continuous function from X to S¹ is not one of the rows F(x, ·).
 
-**Proof.** Let g(x) = e^(iα)F(x, x), which is continuous. If g were the row F(b, ·), then at b we would have F(b, b) = e^(iα)F(b, b), which is impossible. ∎
+**Proof.** Let g(x) = e<sup>iα</sup>F(x, x), which is continuous. If g were the row F(b, ·), then at b we would have F(b, b) = e<sup>iα</sup>F(b, b), which is impossible. ∎
 
-Take X = (0, 1]. There are 𝔠 rows and 𝔠 continuous functions from X to S¹, so counting alone allows a complete collection. Proposition 7 says that no such collection varies continuously. What escapes here is not a larger infinity. It is continuity.
+Take X = (0, 1]. There are **c** rows and **c** continuous functions from X to S¹, so counting alone allows a complete collection. Proposition 7 says that no such collection varies continuously. What escapes here is not a larger infinity. It is continuity.
 
 This is where the closed helix does real work. Take X = S, so that F gives every point of the torus a phase and varies continuously. The helix returns to its starting point, so g does too, and g is continuous on the whole circle. On the flat page the rings on either side of the cut need not match, and g could jump there.
 
@@ -259,7 +259,7 @@ The mathematics is known. The possible contribution is the picture, and a short 
 | Countability shown by covering with short arcs | Known type of proof: collected in Knapp and Silva [5] |
 | Countable set whose closure is all of K | Known: Pondiczery 1944 [6], Marczewski 1947 [7] |
 
-Three limits apply. A finite figure only illustrates the proof, since six places allow just 2⁶ = 64 rows, which can all be listed. A table with more than 𝔠 rows cannot be drawn in the plane, although each picture in it can be defined on the circle. Whether the spiral is easier to understand than the table is untested.
+Three limits apply. A finite figure only illustrates the proof, since six places allow just 2⁶ = 64 rows, which can all be listed. A table with more than **c** rows cannot be drawn in the plane, although each picture in it can be defined on the circle. Whether the spiral is easier to understand than the table is untested.
 
 ## Test
 
