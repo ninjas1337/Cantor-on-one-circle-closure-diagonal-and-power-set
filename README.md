@@ -8,7 +8,7 @@ Some infinities are larger than others. When I first heard that, in [episode 488
 
 Think of every point on a circle as a person. Each person holds a picture of the whole circle, with every point filled or empty. Ask each one: in your own picture, are you filled or empty? Then make a new picture with the opposite of every answer. Nobody holds it. So there are more pictures of the circle than points on it.
 
-That is Cantor's argument from 1891. The drawing shows eight people, and the paper proves it for every point on the circle.
+That is Cantor's argument from 1891. The drawing shows eight people, and the paper shows that it holds for every point on the circle.
 
 ## What is here
 

@@ -35,7 +35,7 @@ Length and dimension do not matter. A line from the centre meets a small ring an
 | Power set | Takes all pictures on the set at once | Always larger |
 | Closure | Adds everything the set comes arbitrarily near | Depends on the set and on the topology |
 
-The diagonal makes one new picture, and one more never makes an infinite set larger. If only one way of handing out the pictures missed one, that would prove nothing. The proof works because every way does.
+The diagonal makes one new picture, and one more never makes an infinite set larger. If only one way of handing out the pictures missed one, that would show nothing. Cantor’s proof works because every way does.
 
 ## People on a circle
 
@@ -47,11 +47,11 @@ Ask each person one question: in your own picture, are you filled or empty? Then
 
 Figure 2. Each small circle is the picture held by the person at that place. Orange marks the person’s own place in it. The green circle in the middle takes the opposite each time.
 
-Eight people only show how the rule works. They have 2⁸ = 256 possible pictures, so some must be left over by plain counting. The proof below does not count, so it covers the whole circle too.
+Eight people only show how the rule works. They have 2⁸ = 256 possible pictures, so some must be left over by plain counting. The argument below does not count, so it covers the whole circle too.
 
 **Proposition 1 (Cantor, 1891).** However the pictures are handed out, nobody holds the new picture. So there are more pictures of the circle than points on it.
 
-**Proof.** Let F(θ, φ) be the value at place φ in the picture of person θ, with 0 for empty and 1 for filled. The new picture is g(θ) = 1 − F(θ, θ). At place θ it differs from the picture of person θ. This holds for every θ, so nobody holds g, and no handout reaches all of K. There are at least as many pictures as points, since each point gives the picture in which only that point is filled. ∎
+**Why it holds.** Let F(θ, φ) be the value at place φ in the picture of person θ, with 0 for empty and 1 for filled. The new picture is g(θ) = 1 − F(θ, θ). At place θ it differs from the picture of person θ. This holds for every θ, so nobody holds g, and no handout reaches all of K. There are at least as many pictures as points, since each point gives the picture in which only that point is filled. ∎
 
 Nobody has to be asked first. Starting at another person gives the same new picture.
 
@@ -73,7 +73,7 @@ The size of a ring says nothing about cardinality. A small ring and a large ring
 
 The choice disappears if all rings have the same size. Stand them up around the circle, each at its own person. Together they form a torus, and no size starts over anywhere. The ring of person θ, with its dots, is their picture: the function F(θ, ·).
 
-The places where people find themselves now form the closed helix θ = φ. It goes once around each way and meets every ring exactly once. Only the positions have changed, so the proof is the same.
+The places where people find themselves now form the closed helix θ = φ. It goes once around each way and meets every ring exactly once. Only the positions have changed, so the argument is the same.
 
 ![A square table with its diagonal, beside a torus where the diagonal is a closed helix](../figures/fig-04-torus-closed-helix.png)
 
@@ -81,7 +81,7 @@ Figure 4. The dark line is the ring of one person, and orange marks where people
 
 **Why the pictures cannot all fit.** Read the values along the helix and give every person the opposite one. The result is a picture on a ring. If it stood on the torus, it would stand at some person X. Where the helix crosses that ring, its value would have to be the opposite of itself. So no ring on the torus carries this picture.
 
-Adding it does not help. Every place is taken, and if the pictures are handed out again to make room, the helix gives another missing picture. One missing picture is enough for the proof, but the torus misses far more. With the cardinalities defined below, it holds at most **c** of the 2<sup>**c**</sup> pictures. This comes from the cardinalities, not from the shape: no collection of **c** pictures contains them all.
+Adding it does not help. Every place is taken, and if the pictures are handed out again to make room, the helix gives another missing picture. One missing picture is enough for Cantor’s proof, but the torus misses far more. With the cardinalities defined below, it holds at most **c** of the 2<sup>**c**</sup> pictures. This comes from the cardinalities, not from the shape: no collection of **c** pictures contains them all.
 
 This argument does not need the helix to close. The open spiral does the same work. Closing matters for continuity, as the section on what a circle adds explains.
 
@@ -102,15 +102,15 @@ Figure 5 shows the first six rows and six places. The straight diagonal in panel
 
 Figure 5. Orange circles are the ones picked, and green circles form the new row. In panel B, row 1 is the innermost ring and the numbers around the edge give the place.
 
-## Proof
+## Why every list misses a row
 
 **Theorem (Cantor, 1891).** No list contains every infinite row of small and large circles.
 
-**Proof.** Let s(n, k) be the size of circle k in row n, with value 0 or 1. Define the new row by t(n) = 1 − s(n, n). For every n, the new row and row n have different sizes at place n. So the new row is not row n, for any n, and is not on the list. The list was arbitrary, so every list misses at least one row. ∎
+**Why it holds.** Let s(n, k) be the size of circle k in row n, with value 0 or 1. Define the new row by t(n) = 1 − s(n, n). For every n, the new row and row n have different sizes at place n. So the new row is not row n, for any n, and is not on the list. The list was arbitrary, so every list misses at least one row. ∎
 
 Adding the new row to the list does not help. The longer list is again a list, and its own spiral gives another missing row.
 
-Bending changes positions and leaves every size as it was, so the proof is the same for the table and for the rings.
+Bending changes positions and leaves every size as it was, so the argument is the same for the table and for the rings.
 
 **Exact radii.** To fit infinitely many rings in a unit disc, give ring n the radius r = 1 − 2⁻ⁿ and place k the angle θ = 2π(1 − 2⁻ᵏ). The picked circles then satisfy r = θ/2π, which is an Archimedean spiral. The rings crowd towards the edge, so the drawn circles must shrink too. A circle of radius a·2<sup>−(n+k)</sup> works, with one small constant a for each of the two sizes. Size is then read relative to position.
 
@@ -134,7 +134,7 @@ Figure 6. Panel A shows the rational points with denominators up to 9. In panel 
 
 **Proposition 2.** No list contains every point of the circle.
 
-**Proof.** Take any list of points and a number ε between 0 and 2π. Cover point n with an open arc of length ε/2ⁿ. The arcs have total length at most ε. If the list held every point, the arcs would cover the circle. The circle is compact, so finitely many of them would do, and their lengths would add up to at least 2π. That is impossible. ∎
+**Why it holds.** Take any list of points and a number ε between 0 and 2π. Cover point n with an open arc of length ε/2ⁿ. The arcs have total length at most ε. If the list held every point, the arcs would cover the circle. The circle is compact, so finitely many of them would do, and their lengths would add up to at least 2π. That is impossible. ∎
 
 ## Three operations
 
@@ -148,7 +148,7 @@ A single point of K is a whole picture. The torus S × S is a table: its point (
 
 The three have different inputs and outputs, so none of them can stand in for another.
 
-Diagonalisation is the argument from the first sections. It makes one new picture. It does not build the larger set. It proves that the power set is larger. Cantor’s own paper treats this case with functions on an interval [1].
+Diagonalisation is the argument from the first sections. It makes one new picture. It does not build the larger set. It shows that the power set is larger. Cantor’s own paper treats this case with functions on an interval [1].
 
 ## Closure: what a helix can approach
 
@@ -162,7 +162,7 @@ Closure adds limit points. How much it adds depends on the set and on the topolo
 
 Figure 7. The first 400 points for a rational and an irrational step. The radius is drawn as n/(n + 12) so that the early points are easier to see.
 
-**Proof.** The radii tend to 1, so every limit point lies on the circle. For α = p/q the angles repeat with period q and take q different values. For irrational α no angle repeats. Divide the circle into m equal arcs. Among any m + 1 steps, two land in the same arc, so some number of steps turns by less than 1/m of a turn, but not by 0. Repeating that turn passes within 1/m of a turn of every point, from any starting step. ∎
+**Why it holds.** The radii tend to 1, so every limit point lies on the circle. For α = p/q the angles repeat with period q and take q different values. For irrational α no angle repeats. Divide the circle into m equal arcs. Among any m + 1 steps, two land in the same arc, so some number of steps turns by less than 1/m of a turn, but not by 0. Repeating that turn passes within 1/m of a turn of every point, from any starting step. ∎
 
 In the irrational case the ℵ₀ points have a limit set of cardinality **c**, yet the sequence never touches the circle. The helix is caught by the limit, not by the larger cardinality. A sequence can just as well be caught by a single point.
 
@@ -170,7 +170,7 @@ In the irrational case the ℵ₀ points have a limit set of cardinality **c**, 
 
 **Proposition 4.** Let A be the pictures that are 1 on finitely many arcs with rational endpoints and 0 elsewhere. Then A is countable and its closure is all of K.
 
-**Proof.** There are only countably many finite sets of rational endpoints. Take any picture f and any finite set of points. Put a rational arc around each chosen point where f is 1, short enough to miss the other chosen points. This picture in A agrees with f at all of them. ∎
+**Why it holds.** There are only countably many finite sets of rational endpoints. Take any picture f and any finite set of points. Put a rational arc around each chosen point where f is 1, short enough to miss the other chosen points. This picture in A agrees with f at all of them. ∎
 
 Here closure goes from ℵ₀ to 2<sup>**c**</sup>, the same set the power set gives. The routes are different. Closure uses nearness, and the power set uses none. Sequences are not enough to show the jump. The points of A form only **c** different sequences. Each sequence has at most one limit, since two different pictures differ at some point. So all their limits together number at most **c**. The closure must therefore be read from nearness at finitely many points, not from limits of sequences.
 
@@ -208,11 +208,11 @@ Bending cannot raise the cardinality. Whatever escapes from the rings also escap
 
 **Proposition 5.** Every injective layout misses exactly the same rows as the straight table.
 
-**Proof.** A layout moves position (x, y) to a new point and leaves the value F(x, y) as it was. The rows are therefore the same functions of y as before, and so are the functions they miss. ∎
+**Why it holds.** A layout moves position (x, y) to a new point and leaves the value F(x, y) as it was. The rows are therefore the same functions of y as before, and so are the functions they miss. ∎
 
 **Proposition 6.** A table with rows and places both indexed by a set X can be laid out in the plane exactly when |X| ≤ **c**.
 
-**Proof.** If |X| ≤ **c**, choose an injective map a from X to (0, 1]. Put position (x, y) at radius a(x) and angle 2πa(y). The diagonal then lies on the spiral r = θ/2π. Conversely, a layout sends the places of any one row to different points, and the plane has only **c** points. ∎
+**Why it holds.** If |X| ≤ **c**, choose an injective map a from X to (0, 1]. Put position (x, y) at radius a(x) and angle 2πa(y). The diagonal then lies on the spiral r = θ/2π. Conversely, a layout sends the places of any one row to different points, and the plane has only **c** points. ∎
 
 The same limit holds in every ℝⁿ and ℂⁿ, so a helix reaches no further than a flat spiral. The cardinality grows only when whole functions become the new objects:
 
@@ -234,7 +234,7 @@ Turning the circle by an angle α that is not a multiple of 2π is continuous an
 
 **Proposition 7.** Let X be a topological space and let F: X × X → S¹ be continuous. Then some continuous function from X to S¹ is not one of the rows F(x, ·).
 
-**Proof.** Let g(x) = e<sup>iα</sup>F(x, x), which is continuous. If g were the row F(b, ·), then at b we would have F(b, b) = e<sup>iα</sup>F(b, b), which is impossible. ∎
+**Why it holds.** Let g(x) = e<sup>iα</sup>F(x, x), which is continuous. If g were the row F(b, ·), then at b we would have F(b, b) = e<sup>iα</sup>F(b, b), which is impossible. ∎
 
 Take X = (0, 1]. There are **c** rows and **c** continuous functions from X to S¹, so counting alone allows a complete collection. Proposition 7 says that no such collection varies continuously. What escapes here is not a larger infinity. It is continuity.
 
