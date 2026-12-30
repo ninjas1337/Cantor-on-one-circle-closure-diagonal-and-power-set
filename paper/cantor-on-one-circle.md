@@ -4,7 +4,11 @@ Sanjin Redzic · 29 December 2026
 
 My interest in this began with episode 488 of the Lex Fridman Podcast, where the guest was the mathematician and philosopher Joel David Hamkins [13]. He explained that some infinities are larger than others. My reaction was: no way! There is only one infinity, and they are all the same. Then I started to understand a little bit, and I was totally blown away.
 
-I wanted to understand Cantor, and a table did not help me. A circle did. It has no first point and no last one, and once you choose where it begins, you have also chosen where it ends. So I asked what Cantor’s argument looks like when nothing comes first.
+I am not trying to show new mathematics. I am trying to understand Cantor on my own terms, without leaving out any of the mathematics, and with credit where credit is due.
+
+Why a circle? I have always seen a circle as infinitely many beginnings and ends. Any point can be either one, and because the circle closes, once you choose the beginning you have chosen the end at the same time. So I tried to understand the diagonal proof on circles, where a table had not helped me.
+
+That led me towards one realisation. The most important threshold for understanding the proof is surjectivity: does every picture have a holder? It was so for me, and perhaps it is for others.
 
 One circle carries three cardinalities: its rational points, all its points, and all the ways to colour it with 0 and 1. Three operations move between them: closure, diagonalisation and power set. This paper gives each a separate geometric form on the circle, and shows how to keep their meanings apart. Cantor’s diagonal appears first as people on a circle who look at themselves, then as a spiral across rings of different sizes, and then as a closed helix on a torus. The mathematics is known, and the proposed contribution is the picture.
 
@@ -15,6 +19,8 @@ Starting from a circle felt natural to me. I did not know how close it lies to C
 Almost twenty years before the diagonal proof, Cantor studied series of sines and cosines. In an 1872 paper on the interval [0, 2π], he used the limit points of a set and gathered them in what he called its derived set [8, 9]. This work is described as a source of his later set theory [10]. A set together with its derived set is its closure, so one of the three operations in this paper goes back to it.
 
 The link to the circle is an interpretation made here. Sines and cosines repeat after 2π, so 0 and 2π can be treated as one point, and the interval becomes one turn of a circle. The 1891 proof itself uses no circle [1].
+
+The diagonal was not his first proof, either. In 1874 he had already shown, in another way, that the real numbers cannot be put on a list [18].
 
 ## What “larger” means
 
@@ -28,7 +34,7 @@ Figure 1. Panel A draws twelve of the lines that pair the two rings. Panel B mak
 
 Length and dimension do not matter. A line from the centre meets a small ring and a large ring once each, so the two rings have equally many points. Cantor showed that even a line segment and a space of higher dimension can be paired up point by point [11].
 
-This picture is at least as old as Galileo, who studied two circles around one centre in 1638 [14, 15]. He tried to explain the difference in length by infinitely many, infinitely small gaps. In the same book he paired every whole number with its square, although most whole numbers are not squares. His conclusion was that “equal”, “greater” and “less” cannot be used about the infinite. That is close to my own first reaction. Cantor kept the pairing and asked something new: is there a case where every way of pairing leaves something out?
+This picture is at least as old as Galileo, who studied two circles around one centre in 1638 [14, 15]. Hamkins mentions this in the podcast too [13]. He tried to explain the difference in length by infinitely many, infinitely small gaps. In the same book he paired every whole number with its square, although most whole numbers are not squares. His conclusion was that “equal”, “greater” and “less” cannot be used about the infinite. That is close to my own first reaction. Cantor kept the pairing and asked something new: is there a case where every way of pairing leaves something out?
 
 | Idea | What it does | Effect on the cardinality of an infinite set |
 | --- | --- | --- |
@@ -53,11 +59,15 @@ Figure 2. Each small circle is the picture held by the person at that place. Ora
 
 Eight people only show how the rule works. They have 2⁸ = 256 possible pictures, so some must be left over by plain counting. The argument below does not count, so it covers the whole circle too.
 
+This is the argument about people and committees that Hamkins tells in the podcast [13]. There, every committee is named after a person, and the committee of all who are not on their own one is named after nobody. Here the people are the points of a circle, and the committees are pictures of it.
+
 **Proposition 1 (Cantor, 1891).** However the pictures are handed out, nobody holds the new picture. So there are more pictures of the circle than points on it.
 
 **Why it holds.** Let F(θ, φ) be the value at place φ in the picture of person θ, with 0 for empty and 1 for filled. The new picture is g(θ) = 1 − F(θ, θ). At place θ it differs from the picture of person θ. This holds for every θ, so nobody holds g, and no handout reaches all of K. There are at least as many pictures as points, since each point gives the picture in which only that point is filled. ∎
 
 Nobody has to be asked first. Starting at another person gives the same new picture.
+
+**There is no largest infinity.** Nothing in this argument is special to the circle. Replace its points by the members of any set, and let each of them hold a picture of that set. So the pictures are always more than the set, the pictures of the pictures are more again, and it never stops.
 
 ## The key word: surjective
 
@@ -183,6 +193,10 @@ Write ℵ₀ for the cardinality of an infinite list and **c** = 2<sup>ℵ₀</s
 | All pictures: every way to give each point 0 or 1 | 2<sup>**c**</sup> |
 
 A larger infinity does not need more points. It can live in the functions on the points that are already there. The circle has more pictures than points.
+
+**Why c = 2<sup>ℵ₀</sup>.** The endless 0/1 rows have cardinality 2<sup>ℵ₀</sup>, since each of ℵ₀ places gives two choices. In panel A of Figure 4, every such row is a ray: its first two digits choose the starting place, and the rest choose left or right. The ends of the rays fill the circle. Two rays share an end only at a list of points, so take away one ray from each such pair. Taking a list away from a set that is larger than any list does not change its cardinality, by the same trick as in Hilbert’s hotel. The rays that are left pair up with the points of the circle.
+
+**Is there anything in between?** Cantor asked whether some infinity lies between ℵ₀ and **c**. The claim that none does is called the continuum hypothesis. He tried to settle it and could not. Gödel showed in 1938 that the usual axioms of set theory cannot refute it, and Cohen showed in 1963 that they cannot prove it, as long as those axioms are consistent [18]. So those axioms leave the question open.
 
 The first two look alike when drawn, because the rational points leave no visible gap. Length tells them apart: the rational points have total length 0, and the circle has length 2π. Length here means Lebesgue measure. The rule works one way only. Every set that can be listed has length 0, but the Cantor set also has length 0 and cannot be listed [12].
 
@@ -317,6 +331,7 @@ The mathematics is known. The possible contribution is the picture, and a short 
 | Countability shown by covering with short arcs | Known type of proof: collected in Knapp and Silva [5] |
 | Countable set whose closure is all of K | Known: Pondiczery 1944 [6], Marczewski 1947 [7] |
 | Rays that split forever and end in the Cantor set | Known: the endless paths of a tree, see Kapovich and Benakli [17]; earlier use between two rings for this argument not searched for |
+| People who look at themselves | Known: people and committees, as told by Hamkins [13]; here the people stand on a circle |
 
 Three limits apply. A finite figure only illustrates the proof, since six places allow just 2⁶ = 64 rows, which can all be listed. A table with more than **c** rows cannot be drawn in the plane, although each picture in it can be defined on the circle. Whether the spiral is easier to understand than the table is untested.
 
@@ -365,5 +380,6 @@ Then answer once:
 15. O’Connor, J. J., and Robertson, E. F. (2002). [Infinity](https://mathshistory.st-andrews.ac.uk/HistTopics/Infinity/). MacTutor History of Mathematics Archive, University of St Andrews.
 16. Kragh, H. (2014). [The true (?) story of Hilbert’s infinite hotel](https://arxiv.org/abs/1403.0059). arXiv:1403.0059.
 17. Kapovich, I., and Benakli, N. (2002). [Boundaries of hyperbolic groups](https://arxiv.org/abs/math/0202286). arXiv:math/0202286. Example 2.25.
+18. Koellner, P. (2013). [The Continuum Hypothesis](https://plato.stanford.edu/entries/continuum-hypothesis/). Stanford Encyclopedia of Philosophy.
 
 **Use of AI.** The idea of showing Cantor’s argument with circles of different sizes, with a spiral linking stacked circles, with a helix taken into complex space, and with rays that spread between two circles, seen as Cantor’s fractal, is the author’s. Claude (Anthropic) proposed the ring layout, size as the digit, the map Γ, the torus model, the endless splitting of the rays and the propositions as stated here, and wrote the text and figures with the author. A second AI model reviewed a draft.

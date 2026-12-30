@@ -29,6 +29,7 @@ article img{display:block;max-width:100%;height:auto;margin:20px auto 8px;backgr
 <h1>Cantor on one circle</h1>
 <p class="lead">Closure, diagonal and power set. By Sanjin Redzic.</p>
 <p>Some infinities are larger than others. When I first heard that, I said: no way! There is only one infinity, and they are all the same. This project is how I came to understand it, on a circle.</p>
+<p>I am not trying to show new mathematics. I am trying to understand Cantor on my own terms, without leaving out any of the mathematics, and with credit where credit is due.</p>
 <p>Every point on the circle is a person, and each person holds a picture of the whole circle. Ask them, one at a time, whether they are filled or empty in their own picture. The middle circle takes the opposite.</p>
 <div class="draw">
 <svg id="s" viewBox="0 0 380 380" role="img" aria-labelledby="t1"><title id="t1">Cantor's argument on one circle</title></svg>
@@ -51,7 +52,7 @@ $('a').textContent=c===0?'Ask the first point':c<K?'Ask the next point':'Start a
 $('a').addEventListener('click',()=>{c=c===K?0:c+1;draw()});$('n').addEventListener('click',()=>{deal();c=0;draw()});deal();draw()})();
 </script>
 </div>
-<p>However the pictures are handed out, nobody holds the one in the middle. That is Cantor’s argument from 1891. Here there are only eight people. The paper explains why the same holds for every point on a real circle.</p>
+<p>However the pictures are handed out, nobody holds the one in the middle. That is Cantor’s argument from 1891, in the form of the story about people and committees that Joel David Hamkins tells in <a href="https://lexfridman.com/joel-david-hamkins/">episode 488 of the Lex Fridman Podcast</a>. Here there are only eight people, and they stand on a circle. The paper explains why the same holds for every point on a real circle.</p>
 <h2>Read</h2>
 <ul class="list">
 <li><a href="paper/cantor-on-one-circle.html">The paper</a><span>Closure, diagonal and power set as three separate operations, with the reasoning for each. Also as <a href="paper/cantor-on-one-circle.pdf">PDF</a>.</span></li>
