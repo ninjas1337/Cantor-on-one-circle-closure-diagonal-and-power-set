@@ -55,6 +55,21 @@ Eight people only show how the rule works. They have 2⁸ = 256 possible picture
 
 Nobody has to be asked first. Starting at another person gives the same new picture.
 
+## The key word: surjective
+
+Handing out the pictures is a map from points to pictures. Two questions about such a map are easy to mix up.
+
+| Word | The question | Can the answer be yes? |
+| --- | --- | --- |
+| Injective | Does everyone hold a different picture? | Yes. Give each person the picture in which only their own point is filled. |
+| Surjective | Does every picture have a holder? | Never. The new picture has none. |
+
+A map that is both pairs up two sets with none left over, and then they have the same cardinality.
+
+In these words, Proposition 1 says: **no map from the points of the circle to its pictures is surjective.** The word “no” matters as much as the word “surjective”. A single map that misses something shows little. Sending each whole number n to n + 1 leaves out the first number, but sending each n to itself leaves out none. For the circle, every map leaves something out. The diagonal finds it, whether or not the map is injective.
+
+This is a realisation I made while working to truly understand the proof: the most important thing is to understand surjectivity.
+
 ## Rings of different sizes
 
 All the pictures fit on one page if each person gets a ring of their own size. Give person θ, with 0 < θ ≤ 2π, the ring of radius θ/2π. Draw a small dot for empty and a large dot for filled.
@@ -68,6 +83,8 @@ Figure 3. The same eight pictures as in Figure 2, now as rings of different size
 The page asks for one choice. Going around the circle, the rings grow, and at some person the sizes must start over. That person marks both the beginning and the end.
 
 The size of a ring says nothing about cardinality. A small ring and a large ring have equally many points, as panel A of Figure 1 shows.
+
+Turning the rings does not bring the missing picture in. If every ring is turned by the same angle, the spiral meets each one at another place, and the same rule again gives a missing picture. What matters is that no two rings are read at the same place. Their values there could be opposite, and then no picture could differ from both at that place.
 
 ## Rings of equal size: the torus
 

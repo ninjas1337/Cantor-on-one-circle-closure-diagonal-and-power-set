@@ -86,6 +86,32 @@ article img{display:block;max-width:100%;height:auto;margin:20px auto 8px;backgr
 <p><strong>Proposition 1 (Cantor, 1891).</strong> However the pictures are handed out, nobody holds the new picture. So there are more pictures of the circle than points on it.</p>
 <p><strong>Why it holds.</strong> Let F(θ, φ) be the value at place φ in the picture of person θ, with 0 for empty and 1 for filled. The new picture is g(θ) = 1 − F(θ, θ). At place θ it differs from the picture of person θ. This holds for every θ, so nobody holds g, and no handout reaches all of K. There are at least as many pictures as points, since each point gives the picture in which only that point is filled. ∎</p>
 <p>Nobody has to be asked first. Starting at another person gives the same new picture.</p>
+<h2 id="the-key-word-surjective">The key word: surjective</h2>
+<p>Handing out the pictures is a map from points to pictures. Two questions about such a map are easy to mix up.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Word</th>
+<th>The question</th>
+<th>Can the answer be yes?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Injective</td>
+<td>Does everyone hold a different picture?</td>
+<td>Yes. Give each person the picture in which only their own point is filled.</td>
+</tr>
+<tr class="even">
+<td>Surjective</td>
+<td>Does every picture have a holder?</td>
+<td>Never. The new picture has none.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A map that is both pairs up two sets with none left over, and then they have the same cardinality.</p>
+<p>In these words, Proposition 1 says: <strong>no map from the points of the circle to its pictures is surjective.</strong> The word “no” matters as much as the word “surjective”. A single map that misses something shows little. Sending each whole number n to n + 1 leaves out the first number, but sending each n to itself leaves out none. For the circle, every map leaves something out. The diagonal finds it, whether or not the map is injective.</p>
+<p>This is a realisation I made while working to truly understand the proof: the most important thing is to understand surjectivity.</p>
 <h2 id="rings-of-different-sizes">Rings of different sizes</h2>
 <p>All the pictures fit on one page if each person gets a ring of their own size. Give person θ, with 0 &lt; θ ≤ 2π, the ring of radius θ/2π. Draw a small dot for empty and a large dot for filled.</p>
 <p>Person θ finds themselves on their own ring at angle θ. These places lie on the curve r = θ/2π, an Archimedean spiral. The spiral is everyone looking at themselves.</p>
@@ -93,6 +119,7 @@ article img{display:block;max-width:100%;height:auto;margin:20px auto 8px;backgr
 <p class="cap">Figure 3. The same eight pictures as in Figure 2, now as rings of different sizes. The spiral joins the places where people find themselves. The green dots on the outside are the new picture.</p>
 <p>The page asks for one choice. Going around the circle, the rings grow, and at some person the sizes must start over. That person marks both the beginning and the end.</p>
 <p>The size of a ring says nothing about cardinality. A small ring and a large ring have equally many points, as panel A of Figure 1 shows.</p>
+<p>Turning the rings does not bring the missing picture in. If every ring is turned by the same angle, the spiral meets each one at another place, and the same rule again gives a missing picture. What matters is that no two rings are read at the same place. Their values there could be opposite, and then no picture could differ from both at that place.</p>
 <h2 id="rings-of-equal-size-the-torus">Rings of equal size: the torus</h2>
 <p>The choice disappears if all rings have the same size. Stand them up around the circle, each at its own person. Together they form a torus, and no size starts over anywhere. The ring of person θ, with its dots, is their picture: the function F(θ, ·).</p>
 <p>The places where people find themselves now form the closed helix θ = φ. It goes once around each way and meets every ring exactly once. Only the positions have changed, so the argument is the same.</p>
