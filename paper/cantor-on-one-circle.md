@@ -28,12 +28,16 @@ Figure 1. Panel A draws twelve of the lines that pair the two rings. Panel B mak
 
 Length and dimension do not matter. A line from the centre meets a small ring and a large ring once each, so the two rings have equally many points. Cantor showed that even a line segment and a space of higher dimension can be paired up point by point [11].
 
+This picture is at least as old as Galileo, who studied two circles around one centre in 1638 [14, 15]. He tried to explain the difference in length by infinitely many, infinitely small gaps. In the same book he paired every whole number with its square, although most whole numbers are not squares. His conclusion was that “equal”, “greater” and “less” cannot be used about the infinite. That is close to my own first reaction. Cantor kept the pairing and asked something new: is there a case where every way of pairing leaves something out?
+
 | Idea | What it does | Effect on the cardinality of an infinite set |
 | --- | --- | --- |
 | Cardinality | Compares two sets | None: it only measures |
 | One more | Adds one new member | None |
 | Power set | Takes all pictures on the set at once | Always larger |
 | Closure | Adds everything the set comes arbitrarily near | Depends on the set and on the topology |
+
+**Hilbert’s hotel** shows how much room a list has [16]. The hotel has rooms 1, 2, 3 and so on, and every room is taken. When one more guest arrives, everyone moves one room up, and room 1 is free. When an endless bus arrives, everyone moves to the room with twice their number, and all the odd rooms are free. Even an endless line of endless buses can be given rooms. The section on rays that split forever describes a bus that cannot.
 
 The diagonal makes one new picture, and one more never makes an infinite set larger. If only one way of handing out the pictures missed one, that would show nothing. Cantor’s proof works because every way does.
 
@@ -64,11 +68,48 @@ Handing out the pictures is a map from points to pictures. Two questions about s
 | Injective | Does everyone hold a different picture? | Yes. Give each person the picture in which only their own point is filled. |
 | Surjective | Does every picture have a holder? | Never. The new picture has none. |
 
+Figure 3 shows the second question for three people. A circle with three places has eight pictures, and the green one is the opposite of the three orange answers. There are 512 ways of handing out the pictures, and in none of them does anyone hold the green one. An [interactive version](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/08-the-picture-nobody-holds.html) tries them all.
+
+![Three people with one picture each, and below them all eight pictures with who holds them; the new picture is green and held by nobody](../figures/fig-03-the-picture-nobody-holds.png)
+
+Figure 3. Above, what three people hold, with each person’s own place in orange. Below, all eight pictures and who holds them. The green one is the new picture.
+
+With three people, some pictures are left over by plain counting. The point is that the rule always finds one of them, and that it does so for infinitely many people too, where counting no longer helps.
+
 A map that is both pairs up two sets with none left over, and then they have the same cardinality.
 
 In these words, Proposition 1 says: **no map from the points of the circle to its pictures is surjective.** The word “no” matters as much as the word “surjective”. A single map that misses something shows little. Sending each whole number n to n + 1 leaves out the first number, but sending each n to itself leaves out none. For the circle, every map leaves something out. The diagonal finds it, whether or not the map is injective.
 
 This is a realisation I made while working to truly understand the proof: the most important thing is to understand surjectivity.
+
+## The jump: rays that split forever
+
+The lines in panel A of Figure 1 run straight from a small ring to a large one. Each point gets one partner, so such lines can only show that the rings are equal. I wanted the rays to spread, with something new between them on the large circle.
+
+If the small circle already has all its points, spreading changes nothing. One pairing that works is enough, and no other drawing can undo it. So let the small circle have only a list of places, numbered 1, 2, 3 and so on. Now it matters how the rays spread.
+
+| What each ray does | The rays that reach the large circle |
+| --- | --- |
+| Runs straight | A list |
+| Splits once, into two or a million | Still a list |
+| Splits once into an endless list, such as all the fractions in between | Still a list |
+| Splits in two again and again, forever | More than any list |
+
+The third line is the trap. Infinitely many new points between every two old ones are not enough, and Hilbert’s hotel has room for them all. The jump comes only in the last line, which Figure 4 shows.
+
+![Rays spreading from a small circle and splitting in two again and again; without gaps they fill the large circle, with gaps they end in the Cantor set](../figures/fig-04-rays-that-split-forever.png)
+
+Figure 4. Rays from four places, drawn up to seven splits. Orange marks one ray, with the same choices in both panels. In panel B, the middle third is left out at every split. Green marks where the rays end.
+
+Follow one ray outwards. At every split it turns left or right, so a ray that never stops is an endless row of choices, 0 or 1. Up to any ring in the figure there are finitely many rays, and all the places where rays split can be put on one list. The endless rays cannot.
+
+**Why no list is enough.** Take any list of endless rays from the same place. Follow a new ray from there, and at split n turn the opposite way from ray n on the list. The new ray differs from ray n at split n, for every n, so it is not on the list. No map from a list to these rays is surjective.
+
+The endless rays are Cantor’s fractal, the Cantor set [12], restated on a circle. If the middle third is left out at every split, the ends of the rays are exactly that set, bent around the circle. Without gaps, the ends fill the whole circle. Both panels have equally many rays, but the ends in panel A have length 2π and those in panel B have length 0.
+
+In panel A, two different rays can end at the same point, just as 0.0111… and 0.1000… are the same number in base two. That happens only at a list of points, so the circle still has more points than any list.
+
+I think this is the most important step for understanding surjectivity. A list always has room for more, and still no list can cover these rays.
 
 ## Rings of different sizes
 
@@ -76,9 +117,9 @@ All the pictures fit on one page if each person gets a ring of their own size. G
 
 Person θ finds themselves on their own ring at angle θ. These places lie on the curve r = θ/2π, an Archimedean spiral. The spiral is everyone looking at themselves.
 
-![Eight concentric rings with small and large dots, an orange spiral through one dot on each ring, and green dots outside](../figures/fig-03-rings-of-different-sizes.png)
+![Eight concentric rings with small and large dots, an orange spiral through one dot on each ring, and green dots outside](../figures/fig-05-rings-of-different-sizes.png)
 
-Figure 3. The same eight pictures as in Figure 2, now as rings of different sizes. The spiral joins the places where people find themselves. The green dots on the outside are the new picture.
+Figure 5. The same eight pictures as in Figure 2, now as rings of different sizes. The spiral joins the places where people find themselves. The green dots on the outside are the new picture.
 
 The page asks for one choice. Going around the circle, the rings grow, and at some person the sizes must start over. That person marks both the beginning and the end.
 
@@ -92,9 +133,9 @@ The choice disappears if all rings have the same size. Stand them up around the 
 
 The places where people find themselves now form the closed helix θ = φ. It goes once around each way and meets every ring exactly once. Only the positions have changed, so the argument is the same.
 
-![A square table with its diagonal, beside a torus where the diagonal is a closed helix](../figures/fig-04-torus-closed-helix.png)
+![A square table with its diagonal, beside a torus where the diagonal is a closed helix](../figures/fig-06-torus-closed-helix.png)
 
-Figure 4. The dark line is the ring of one person, and orange marks where people find themselves. The dot is the only place where the two meet. Dashed parts are on the hidden side of the torus.
+Figure 6. The dark line is the ring of one person, and orange marks where people find themselves. The dot is the only place where the two meet. Dashed parts are on the hidden side of the torus.
 
 **Why the pictures cannot all fit.** Read the values along the helix and give every person the opposite one. The result is a picture on a ring. If it stood on the torus, it would stand at some person X. Where the helix crosses that ring, its value would have to be the opposite of itself. So no ring on the torus carries this picture.
 
@@ -113,11 +154,11 @@ A row is an infinite sequence of circles, each either small or large. Small stan
 3. Draw the spiral that meets ring n at place n.
 4. Build a new row. Its circle n has the opposite size to the circle the spiral meets on ring n.
 
-Figure 5 shows the first six rows and six places. The straight diagonal in panel A and the spiral in panel B pick exactly the same circles.
+Figure 7 shows the first six rows and six places. The straight diagonal in panel A and the spiral in panel B pick exactly the same circles.
 
-![Six rows of small and large circles as a table with a diagonal, and as rings with a spiral, above the new row](../figures/fig-05-list-as-table-and-rings.png)
+![Six rows of small and large circles as a table with a diagonal, and as rings with a spiral, above the new row](../figures/fig-07-list-as-table-and-rings.png)
 
-Figure 5. Orange circles are the ones picked, and green circles form the new row. In panel B, row 1 is the innermost ring and the numbers around the edge give the place.
+Figure 7. Orange circles are the ones picked, and green circles form the new row. In panel B, row 1 is the innermost ring and the numbers around the edge give the place.
 
 ## Why every list misses a row
 
@@ -145,9 +186,9 @@ A larger infinity does not need more points. It can live in the functions on the
 
 The first two look alike when drawn, because the rational points leave no visible gap. Length tells them apart: the rational points have total length 0, and the circle has length 2π. Length here means Lebesgue measure. The rule works one way only. Every set that can be listed has length 0, but the Cantor set also has length 0 and cannot be listed [12].
 
-![Four circles: rational points as dots, short arcs covering them, the full circle, and one colouring of the circle](../figures/fig-06-three-cardinalities.png)
+![Four circles: rational points as dots, short arcs covering them, the full circle, and one colouring of the circle](../figures/fig-08-three-cardinalities.png)
 
-Figure 6. Panel A shows the rational points with denominators up to 9. In panel B, each arc is half as long as the one before it on the list. Panel D is a single object in the largest of the three sets.
+Figure 8. Panel A shows the rational points with denominators up to 9. In panel B, each arc is half as long as the one before it on the list. Panel D is a single object in the largest of the three sets.
 
 **Proposition 2.** No list contains every point of the circle.
 
@@ -175,9 +216,9 @@ Closure adds limit points. How much it adds depends on the set and on the topolo
 
 **Proposition 3.** If α = p/q in lowest terms, the sequence gathers at exactly q points of the circle. If α is irrational, it gathers at every point of the circle.
 
-![Points winding towards a circle along five rays, and points spreading along the whole circle](../figures/fig-07-rational-and-irrational-step.png)
+![Points winding towards a circle along five rays, and points spreading along the whole circle](../figures/fig-09-rational-and-irrational-step.png)
 
-Figure 7. The first 400 points for a rational and an irrational step. The radius is drawn as n/(n + 12) so that the early points are easier to see.
+Figure 9. The first 400 points for a rational and an irrational step. The radius is drawn as n/(n + 12) so that the early points are easier to see.
 
 **Why it holds.** The radii tend to 1, so every limit point lies on the circle. For α = p/q the angles repeat with period q and take q different values. For irrational α no angle repeats. Divide the circle into m equal arcs. Among any m + 1 steps, two land in the same arc, so some number of steps turns by less than 1/m of a turn, but not by 0. Repeating that turn passes within 1/m of a turn of every point, from any starting step. ∎
 
@@ -213,9 +254,9 @@ Bending a row into a ring can be done by the complex exponential. Write a positi
 - The second coordinate keeps the turns apart, so Γ is injective. Different whole-number positions stay at least 1 apart in ℂ², so nothing is crowded there as it is in the disc.
 - The diagonal is the straight line t = (1 + i)s. In the first coordinate it is the logarithmic spiral r = e<sup>−θ</sup>, with θ = δs.
 
-![Straight rows with a diagonal line, the same rows as rings with a logarithmic spiral, and three rows as helices around an axis](../figures/fig-08-complex-helix.png)
+![Straight rows with a diagonal line, the same rows as rings with a logarithmic spiral, and three rows as helices around an axis](../figures/fig-10-complex-helix.png)
 
-Figure 8. The map Γ with δ = π/6, which gives twelve places per turn. Orange marks the diagonal. Row 1 is the outermost ring in panel B, unlike in Figure 5. Panel C shows rows 1 to 3.
+Figure 10. The map Γ with δ = π/6, which gives twelve places per turn. Orange marks the diagonal. Row 1 is the outermost ring in panel B, unlike in Figure 7. Panel C shows rows 1 to 3.
 
 The same map covers a list, where u and v are positive whole numbers, and a row at every real number, where u and v are any reals. If F(v, u) is the value at place u in row v, the missing row is g(s) = 1 − F(s, s) in both cases.
 
@@ -275,20 +316,21 @@ The mathematics is known. The possible contribution is the picture, and a short 
 | Continuous flip by rotation | Known scheme: Lawvere 1969 [2]; related: McCallum 2020 [4] |
 | Countability shown by covering with short arcs | Known type of proof: collected in Knapp and Silva [5] |
 | Countable set whose closure is all of K | Known: Pondiczery 1944 [6], Marczewski 1947 [7] |
+| Rays that split forever and end in the Cantor set | Known: the endless paths of a tree, see Kapovich and Benakli [17]; earlier use between two rings for this argument not searched for |
 
 Three limits apply. A finite figure only illustrates the proof, since six places allow just 2⁶ = 64 rows, which can all be listed. A table with more than **c** rows cannot be drawn in the plane, although each picture in it can be defined on the circle. Whether the spiral is easier to understand than the table is untested.
 
 ## Test
 
-Figures 9 and 10 show two different lists of eight rows, one as a table and one as rings. In Figure 10, ring 1 is the innermost, the blue numbers give the ring, and the numbers around the edge give the place. Each figure has a candidate for the new row underneath, with exactly one circle of the wrong size.
+Figures 11 and 12 show two different lists of eight rows, one as a table and one as rings. In Figure 12, ring 1 is the innermost, the blue numbers give the ring, and the numbers around the edge give the place. Each figure has a candidate for the new row underneath, with exactly one circle of the wrong size.
 
-![Eight straight rows of small and large circles with a candidate row](../figures/fig-09-test-table.png)
+![Eight straight rows of small and large circles with a candidate row](../figures/fig-11-test-table.png)
 
-Figure 9. Table. Row 1 is at the top.
+Figure 11. Table. Row 1 is at the top.
 
-![Eight numbered rings of small and large circles with a candidate row](../figures/fig-10-test-rings.png)
+![Eight numbered rings of small and large circles with a candidate row](../figures/fig-12-test-rings.png)
 
-Figure 10. Rings. Row 1 is the innermost ring, and the blue numbers are the row numbers.
+Figure 12. Rings. Row 1 is the innermost ring, and the blue numbers are the row numbers.
 
 Answer these questions separately for each figure, from the picture alone:
 
@@ -319,5 +361,9 @@ Then answer once:
 11. Cantor, G. (1878). [Ein Beitrag zur Mannigfaltigkeitslehre](https://eudml.org/doc/148353). *Journal für die reine und angewandte Mathematik* 84, 242–258.
 12. Borg, P. [The Cantor set](https://www.um.edu.mt/library/oar/bitstream/123456789/24492/1/The%20cantor%20set.pdf). *The Collection* III, University of Malta.
 13. Fridman, L. (host) and Hamkins, J. D. (guest) (31 December 2025). [Infinity, Paradoxes that Broke Mathematics, Gödel Incompleteness & the Multiverse](https://lexfridman.com/joel-david-hamkins/). *Lex Fridman Podcast*, episode 488. [Transcript](https://lexfridman.com/joel-david-hamkins-transcript).
+14. Galilei, G. (1638). *Discorsi e dimostrazioni matematiche intorno a due nuove scienze*. Leiden: Elzevir. First Day.
+15. O’Connor, J. J., and Robertson, E. F. (2002). [Infinity](https://mathshistory.st-andrews.ac.uk/HistTopics/Infinity/). MacTutor History of Mathematics Archive, University of St Andrews.
+16. Kragh, H. (2014). [The true (?) story of Hilbert’s infinite hotel](https://arxiv.org/abs/1403.0059). arXiv:1403.0059.
+17. Kapovich, I., and Benakli, N. (2002). [Boundaries of hyperbolic groups](https://arxiv.org/abs/math/0202286). arXiv:math/0202286. Example 2.25.
 
-**Use of AI.** The idea of showing Cantor’s argument with circles of different sizes, with a spiral linking stacked circles, and with a helix taken into complex space, is the author’s. Claude (Anthropic) proposed the ring layout, size as the digit, the map Γ, the torus model and the propositions as stated here, and wrote the text and figures with the author. A second AI model reviewed a draft.
+**Use of AI.** The idea of showing Cantor’s argument with circles of different sizes, with a spiral linking stacked circles, with a helix taken into complex space, and with rays that spread between two circles, seen as Cantor’s fractal, is the author’s. Claude (Anthropic) proposed the ring layout, size as the digit, the map Γ, the torus model, the endless splitting of the rays and the propositions as stated here, and wrote the text and figures with the author. A second AI model reviewed a draft.

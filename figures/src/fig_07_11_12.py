@@ -43,7 +43,7 @@ new=''.join(fl(S[i][i]) for i in range(6))
 f=plt.figure(figsize=(11,6.6));g=f.add_gridspec(2,2,height_ratios=[6,1])
 a=f.add_subplot(g[0,0]);b=f.add_subplot(g[0,1]);c=f.add_subplot(g[1,:])
 table(a,S,1);rings(b,S,1);newrow(c,new,T,'New row');a.set_title('A. Straight rows');b.set_title('B. The same rows bent into rings')
-fin(f,[a,b,c],OUT+'fig-05-list-as-table-and-rings.png')
+fin(f,[a,b,c],OUT+'fig-07-list-as-table-and-rings.png')
 def make(seed):
     q=random.Random(seed)
     while 1:
@@ -52,7 +52,7 @@ def make(seed):
         if 3<=d.count('1')<=5 and len(set(S))==8:break
     true=''.join(fl(x) for x in d);w=q.choice([2,3,4,5,6]);
     return S,true,w,true[:w]+fl(true[w])+true[w+1:]
-for nm,seed,draw in((OUT+'fig-09-test-table.png',41,table),(OUT+'fig-10-test-rings.png',97,lambda ax,S,m:rings(ax,S,m,True))):
+for nm,seed,draw in((OUT+'fig-11-test-table.png',41,table),(OUT+'fig-12-test-rings.png',97,lambda ax,S,m:rings(ax,S,m,True))):
     S,tr,w,cand=make(seed)
     f=plt.figure(figsize=(7.6,9));g=f.add_gridspec(2,1,height_ratios=[8,1.1]);a=f.add_subplot(g[0]);c=f.add_subplot(g[1])
     draw(a,S,0);newrow(c,cand,T,'Candidate');fin(f,[a,c],nm)

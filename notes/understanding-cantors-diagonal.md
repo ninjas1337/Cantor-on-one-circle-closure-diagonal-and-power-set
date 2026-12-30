@@ -107,4 +107,4 @@ I use 4 and 5 because some numbers can be written in two ways, such as 0.5000…
 ## Sources
 
 - Cantor, G. (1891). Über eine elementare Frage der Mannigfaltigkeitslehre. *Jahresbericht der Deutschen Mathematiker-Vereinigung* 1, 75–78. [English translation](https://math.stonybrook.edu/~tony/archive/336f06/cantor/cantor.html) by A. Phillips. Cantor used two symbols, m and w, where this page uses digits.
-- The ring picture is Figure 5 in [Cantor on one circle](../paper/cantor-on-one-circle.md).
+- The ring picture is Figure 7 in [Cantor on one circle](../paper/cantor-on-one-circle.md).

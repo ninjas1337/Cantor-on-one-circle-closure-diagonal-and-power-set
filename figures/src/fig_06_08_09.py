@@ -21,7 +21,7 @@ ax[2].plot(*xy(t),color=D,lw=2.5)
 ax[3].plot(*xy(t),color='#c9c9c9',lw=11)
 for a0,b0 in((.05,.17),(.25,.3),(.42,.64),(.8,.86)):ax[3].plot(*xy(2*np.pi*np.linspace(a0,b0,100)),color=C,lw=11,solid_capstyle='butt')
 for a,s in zip(ax,('A. Rational points\n(first 28)','B. Arcs that cover them\nhave tiny total length','C. All points','D. One picture:\n0 or 1 at every point')):a.set_title(s)
-f.savefig(OUT+'fig-06-three-cardinalities.png',dpi=160,bbox_inches='tight',facecolor='white');plt.close(f)
+f.savefig(OUT+'fig-08-three-cardinalities.png',dpi=160,bbox_inches='tight',facecolor='white');plt.close(f)
 # torus
 f=plt.figure(figsize=(13,5.6));g=f.add_gridspec(1,2,width_ratios=[1,1.35]);a=f.add_subplot(g[0]);b=f.add_subplot(g[1],projection='3d',computed_zorder=False)
 for y in np.linspace(.125,.875,7):a.plot([0,1],[y,y],color='#cfcfcf',lw=1)
@@ -39,9 +39,9 @@ def curve(th,ph,col,lw):
 one=np.ones_like(t);curve(.4*np.pi*one,t,D,2.2);curve(t,t,C,3.4)
 p=.4*np.pi;b.plot(*[[q] for q in T(p,p)],'o',color=C,ms=10,mec='white',zorder=5)
 b.view_init(48,-60);b.set_box_aspect((2*(R+r),2*(R+r),2*r),zoom=1.45);b.set_axis_off();b.set_title('B. The same table as a torus:\nthe diagonal is a closed helix')
-f.savefig(OUT+'fig-04-torus-closed-helix.png',dpi=160,bbox_inches='tight',facecolor='white');plt.close(f)
+f.savefig(OUT+'fig-06-torus-closed-helix.png',dpi=160,bbox_inches='tight',facecolor='white');plt.close(f)
 # steps
 f,ax=plt.subplots(1,2,figsize=(10,5));n=np.arange(1,401)
 for a,al,s in zip(ax,(.4,(5**.5-1)/2),('A. Rational step, α = 2/5','B. Irrational step, α = 0.618…')):
     a.plot(*xy(t),color=G,lw=1.4);a.plot(*xy(2*np.pi*n*al,n/(n+12)),'o',color=C,ms=3.2);a.set_aspect('equal');a.axis('off');a.set_title(s)
-f.savefig(OUT+'fig-07-rational-and-irrational-step.png',dpi=160,bbox_inches='tight',facecolor='white')
+f.savefig(OUT+'fig-09-rational-and-irrational-step.png',dpi=160,bbox_inches='tight',facecolor='white')

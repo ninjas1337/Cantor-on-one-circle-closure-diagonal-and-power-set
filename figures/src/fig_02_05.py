@@ -30,5 +30,5 @@ for n in range(1,K+1):
     a.add_patch(Circle((0,0),n,fc='none',ec='#ccc',lw=.8))
     for k in range(1,K+1):a.add_patch(Circle(xy(n,k),.31 if F[n-1][k-1] else .15,fc=C if n==k else '#a8a8a8',ec='white',lw=.6,zorder=3))
 for k in range(1,K+1):a.add_patch(Circle(xy(9.5,k),.55 if g[k-1] else .27,fc=T,ec='none'))
-f.savefig(OUT+'fig-03-rings-of-different-sizes.png',dpi=160,bbox_inches='tight',facecolor='white')
+f.savefig(OUT+'fig-05-rings-of-different-sizes.png',dpi=160,bbox_inches='tight',facecolor='white')
 print(F,d,g)

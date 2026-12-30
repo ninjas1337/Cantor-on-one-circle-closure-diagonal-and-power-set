@@ -33,7 +33,7 @@ c.legend(loc='lower center',ncol=4,frameon=False,fontsize=10.5,bbox_to_anchor=(.
 c.set_aspect('equal');c.axis('off');c.set_xlim(-.4,4.4)
 c.set_title('C. With the place as an axis:\neach row is a helix')
 for x in (a,b,c):x.set_anchor('C')
-f.savefig(OUT+'fig-08-complex-helix.png',dpi=170,bbox_inches='tight',facecolor='white')
+f.savefig(OUT+'fig-10-complex-helix.png',dpi=170,bbox_inches='tight',facecolor='white')
 # checks: injectivity bound, diagonal on r=exp(-theta), escape
 t=np.array([p+1j*n for n in range(1,41) for p in range(1,41)]);T=np.abs(t[:,None]-t[None]);W=np.abs(w(t)[:,None]-w(t)[None])
 D=np.hypot(T,W);print('min separation',D[T>0].min())
