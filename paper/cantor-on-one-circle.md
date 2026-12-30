@@ -4,13 +4,13 @@ Sanjin Redzic · 29 December 2026
 
 My interest in this began with episode 488 of the Lex Fridman Podcast, where the guest was the mathematician and philosopher Joel David Hamkins [13]. He explained that some infinities are larger than others. My reaction was: no way! There is only one infinity, and they are all the same. Then I started to understand a little bit, and I was totally blown away.
 
-I am not trying to show new mathematics. I am trying to understand Cantor on my own terms, without leaving out any of the mathematics, and with credit where credit is due.
+The purpose of this paper is not to find new mathematics. It is to understand what already exists from different points of view, because we all have different mental foundations for mathematics. I am trying to understand Cantor on my own terms, without leaving out any of the mathematics, and with credit where credit is due.
 
 Why a circle? I have always seen a circle as infinitely many beginnings and ends. Any point can be either one, and because the circle closes, once you choose the beginning you have chosen the end at the same time. So I tried to understand the diagonal proof on circles, where a table had not helped me.
 
 That led me towards one realisation. The most important threshold for understanding the proof is surjectivity: does every picture have a holder? It was so for me, and perhaps it is for others.
 
-One circle carries three cardinalities: its rational points, all its points, and all the ways to colour it with 0 and 1. Three operations move between them: closure, diagonalisation and power set. This paper gives each a separate geometric form on the circle, and shows how to keep their meanings apart. Cantor’s diagonal appears first as people on a circle who look at themselves, then as a spiral across rings of different sizes, and then as a closed helix on a torus. The mathematics is known, and the proposed contribution is the picture.
+One circle carries three cardinalities: its rational points, all its points, and all the ways to colour it with 0 and 1. Three operations move between them: closure, diagonalisation and power set. This paper gives each a separate geometric form on the circle, and shows how to keep their meanings apart. Cantor’s diagonal appears first as people on a circle who look at themselves, then as a spiral across rings of different sizes, and then as a closed helix on a torus. All of the mathematics is known. What the paper offers is one more point of view.
 
 ## Cantor and the circle
 
@@ -314,9 +314,9 @@ This is where the closed helix does real work. Take X = S, so that F gives every
 
 Three cautions apply. The gain comes from having values on a circle, not from laying the rows out as rings. An unbounded line also has a continuous flip, x → x + 1, so the contrast is with closed segments. For values in [0, 1], McCallum reaches a similar conclusion by a different argument [4].
 
-## What is new and what is not
+## What is known, and where it comes from
 
-The mathematics is known. The possible contribution is the picture, and a short web search on 28 December 2026 is weak evidence for its novelty.
+All of the mathematics here is known, and finding new mathematics was never the purpose. The table shows where each part comes from. Some ways of drawing it were not found in a short web search on 28 December 2026, but they may well exist.
 
 | Part | Status |
 | --- | --- |
@@ -333,7 +333,7 @@ The mathematics is known. The possible contribution is the picture, and a short 
 | Rays that split forever and end in the Cantor set | Known: the endless paths of a tree, see Kapovich and Benakli [17]; earlier use between two rings for this argument not searched for |
 | People who look at themselves | Known: people and committees, as told by Hamkins [13]; here the people stand on a circle |
 
-Three limits apply. A finite figure only illustrates the proof, since six places allow just 2⁶ = 64 rows, which can all be listed. A table with more than **c** rows cannot be drawn in the plane, although each picture in it can be defined on the circle. Whether the spiral is easier to understand than the table is untested.
+Three limits apply. A finite figure only illustrates the proof, since six places allow just 2⁶ = 64 rows, which can all be listed. A table with more than **c** rows cannot be drawn in the plane, although each picture in it can be defined on the circle. Whether the spiral is easier to understand than the table is untested. For some readers the table will be better, and that is as it should be. They are the same proof from two points of view.
 
 ## Test
 

@@ -4,7 +4,7 @@
 
 Some infinities are larger than others. When I first heard that, in [episode 488 of the Lex Fridman Podcast](https://lexfridman.com/joel-david-hamkins/) with Joel David Hamkins, I said: no way! There is only one infinity, and they are all the same. This project is how I came to understand it, on a circle.
 
-I am not trying to show new mathematics. I am trying to understand Cantor on my own terms, without leaving out any of the mathematics, and with credit where credit is due.
+**The purpose is not to find new mathematics. It is to understand what already exists from different points of view, because we all have different mental foundations for mathematics.** I am trying to understand Cantor on my own terms, without leaving out any of the mathematics, and with credit where credit is due.
 
 ![Eight people on a circle, each holding a picture of it, and the new picture in the middle](figures/fig-02-people-on-a-circle.png)
 
@@ -62,9 +62,9 @@ The question behind Cantor's proof is whether every picture has a holder. Mathem
 - **Power set** takes all pictures at once. It is always larger.
 - **Closure** adds everything a set comes arbitrarily near. Sometimes that makes it larger.
 
-## What is new, and what is not
+## What is known, and what is untested
 
-The mathematics is known: Cantor (1891), Lawvere (1969) and others, all listed in the paper. What may be new is the way of picturing it. Only a short search has been done, so earlier versions may exist.
+All of the mathematics is known: Cantor (1891), Lawvere (1969) and others, all credited in the paper. Finding new mathematics was never the purpose. What this project offers is one more point of view. Some of the drawings were not found in a short search, but they may well exist.
 
 - The propositions have not been checked by a mathematician.
 - Some references were read only as excerpts.

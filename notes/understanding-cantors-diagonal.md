@@ -2,7 +2,7 @@
 
 Sanjin Redzic · 29 December 2026
 
-The diagonal is a recipe. Hand it any list of numbers, and it builds a number that is not on that list. Because it works on every list, no list can be complete.
+The diagonal is a recipe. Hand it any list of numbers, and it builds a number that is not on that list. Because it works on every list, no list can be complete. None of this is new mathematics. The purpose is to understand what already exists from one more point of view, because we all have different mental foundations for mathematics.
 
 ## Think of it as a game
 
