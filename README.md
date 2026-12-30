@@ -47,4 +47,4 @@ The idea of showing Cantor's argument with circles of different sizes, with a sp
 
 ## Licence
 
-No licence has been chosen yet.
+[MIT](LICENSE), for everything in this repository: the paper, the notes, the figures, the drawings and the code. You may use, change and share it, as long as you keep the copyright notice and the licence text.
