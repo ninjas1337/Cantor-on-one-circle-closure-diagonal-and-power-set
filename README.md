@@ -10,17 +10,36 @@ Think of every point on a circle as a person. Each person holds a picture of the
 
 That is Cantor's argument from 1891. The drawing shows eight people, and the paper shows that it holds for every point on the circle.
 
+## Open it in your browser
+
+**[Open the website](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/)**, or go straight to a page. Nothing needs to be installed.
+
+**Read**
+
+- [The paper](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/paper/cantor-on-one-circle.html) ([PDF](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/paper/cantor-on-one-circle.pdf))
+- [Understanding Cantor's diagonal](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/notes/understanding-cantors-diagonal.html), step by step
+
+**Try the drawings**
+
+1. [People on a circle](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/01-people-on-a-circle.html). Everyone on the circle holds a picture of it. Ask each one about themselves and take the opposite: nobody holds the result.
+2. [Rings of different sizes](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/02-rings-of-different-sizes.html). The same argument with every picture on one page. The places where people find themselves form a spiral.
+3. [From the spiral to a closed helix, in 3D](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/03-spiral-to-closed-helix-3d.html). Slide from flat to 3D: the rings grow to the same size, stand up as a torus, and the two ends of the spiral meet.
+4. [Rows bent into rings](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/04-rows-bent-into-rings.html). Cantor’s table and the rings are the same thing. Pick the circles one by one, then straighten the rings.
+5. [The spiral with digits](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/05-spiral-with-digits.html). The same idea with 0 and 1. Flip the digits along the spiral.
+6. [A rational and an irrational step](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/06-rational-and-irrational-step.html). Points that wind towards a circle. A rational step gathers at a few points, an irrational one along the whole circle.
+7. [A spiral through a stack of circles](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/interactive/07-spiral-through-a-stack.html). Turn the stack until you look along its axis, and the flat spiral appears.
+
 ## What is here
 
 | Folder or file | Contents |
 | --- | --- |
-| [`index.html`](index.html) | Front page with links to everything below |
-| [`paper/`](paper) | The paper as [Markdown](paper/cantor-on-one-circle.md), HTML and [PDF](paper/cantor-on-one-circle.pdf) |
-| [`notes/`](notes) | [Understanding Cantor's diagonal](notes/understanding-cantors-diagonal.md), step by step, as Markdown and HTML |
+| [`index.html`](index.html) | Front page of the [website](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/) |
+| [`paper/`](paper) | The paper as [Markdown](paper/cantor-on-one-circle.md), [HTML](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/paper/cantor-on-one-circle.html) and [PDF](paper/cantor-on-one-circle.pdf) |
+| [`notes/`](notes) | [Understanding Cantor's diagonal](notes/understanding-cantors-diagonal.md), step by step, as Markdown and [HTML](https://ninjas1337.github.io/Cantor-on-one-circle-closure-diagonal-and-power-set/notes/understanding-cantors-diagonal.html) |
 | [`interactive/`](interactive) | Seven interactive drawings, each a single HTML file |
 | [`figures/`](figures) | The ten figures, with the Python code that draws them in `figures/src/` |
 
-GitHub shows HTML files as code. To use the drawings, download the repository and open `index.html` in a browser. Nothing needs to be installed.
+GitHub shows HTML files as code, so use the links above to open them. To use everything offline, download the repository and open `index.html`.
 
 To draw the figures again, install `numpy` and `matplotlib` and run the scripts in `figures/src/`.
 
